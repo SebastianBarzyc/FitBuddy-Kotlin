@@ -10,7 +10,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.fitbuddy.phoneapp"
+        applicationId = "com.fitbuddy"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -64,7 +64,8 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.material3)
     implementation(libs.navigation.compose)
-
+    implementation("com.google.android.gms:play-services-wearable:18.1.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     // Google & Other
     implementation(libs.play.services.wearable)
     implementation(libs.supabase.postgrest)
@@ -73,7 +74,7 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.kotlinx.serialization.json)
     coreLibraryDesugaring(libs.android.desugarJdkLibs)
-
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
 
     // Testing
     testImplementation(libs.junit)

@@ -17,7 +17,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.fitbuddy.wearos"
+        applicationId = "com.fitbuddy"
         minSdk = 30
         targetSdk = 36
         versionCode = 1
@@ -82,15 +82,18 @@ dependencies {
     // Complications
     implementation("androidx.wear.watchface:watchface:1.2.1")
     implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.1")
-
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
     // Both BOMs are needed to manage versions for Wear and standard Compose dependencies
     implementation(platform("androidx.compose:compose-bom:2024.09.00"))
-
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     // Wear Compose Libraries
     implementation("androidx.wear.compose:compose-material:1.5.6")
     implementation("androidx.wear.compose:compose-navigation:1.5.6")
     implementation("androidx.wear.compose:compose-ui-tooling:1.5.6")
     implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("io.ktor:ktor-client-cio:2.3.7")
     // Testing
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation(platform("androidx.compose:compose-bom:2024.09.00"))

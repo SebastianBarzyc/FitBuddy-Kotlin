@@ -1,5 +1,8 @@
 package com.fitbuddy.phoneapp
 
+import android.content.Context
+import com.google.android.gms.wearable.Wearable
+import kotlinx.coroutines.tasks.await
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -44,7 +46,6 @@ import com.google.android.gms.wearable.DataClient
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
-import com.google.android.gms.wearable.Wearable
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     object Home : Screen("home", "Home", Icons.Default.Home)
@@ -183,10 +184,26 @@ fun InstrumentsList() {
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun DefaultPreview() {
-    FitBuddyTheme {
-        MainScreen()
+suspend fun sendSessionToWatch(context: Context, accessToken: String, refreshToken: String) {
+    val messageClient = Wearable.getMessageClient(context)
+    try {
+        // 1. Znajdź połączone węzły (zegarek)
+        val nodes = Wearable.getNodeClient(context).connectedNodes.await()
+
+        // 2. Przygotuj dane (najprościej jako string z separatorem lub JSON)
+        // W pracy inżynierskiej lepiej użyć JSON, tu dla uproszczenia string
+        val payload = "$accessToken:$refreshToken".toByteArray(Charsets.UTF_8)
+
+        // 3. Wyślij do każdego połączonego urządzenia
+        nodes.forEach { node ->
+            messageClient.sendMessage(
+                node.id,
+                "/auth/session_sync", // Ścieżka, na którą nasłuchuje zegarek
+                payload
+            ).await()
+            println("Wysłano sesję do: ${node.displayName}")
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
 }
