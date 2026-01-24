@@ -12,13 +12,14 @@ pluginManagement {
     }
 }
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS) // Usunięto, aby zezwolić na repozytoria w modułach
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") } // Dodano JitPack
+        maven { url = uri("https://jitpack.io") }
     }
 }
 
 rootProject.name = "FitBuddy"
 include(":app")
+include(":wearos")

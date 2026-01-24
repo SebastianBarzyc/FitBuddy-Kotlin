@@ -16,7 +16,7 @@ navigationCompose = "2.9.6"
 playServicesWearable = "19.0.0"
 healthServicesClient = "1.0.0"
 supabase = "2.5.0"
-ktor = "2.3.11" # Poprawiono wersję z 3.3.3 na 2.3.11
+ktor = "2.3.11"
 kotlinxSerializationJson = "1.6.3"
 
 # TESTING
@@ -48,6 +48,7 @@ wear-compose-material = { group = "androidx.wear.compose", name = "compose-mater
 wear-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation" }
 wear-compose-tooling-preview = { group = "androidx.wear.compose", name = "compose-ui-tooling-preview" }
 wear-compose-tooling = { group = "androidx.wear.compose", name = "compose-ui-tooling" }
+wear-compose-ui-test = { group = "androidx.wear.compose", name = "compose-ui-test" } # Dodano bibliotekę do testów Wear Compose
 
 # GOOGLE, SUPABASE, etc.
 play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
@@ -55,7 +56,7 @@ health-services-client = { group = "androidx.health", name = "health-services-cl
 supabase-postgrest = { group = "io.github.jan-tennert.supabase", name = "postgrest-kt", version.ref = "supabase" }
 supabase-gotrue = { group = "io.github.jan-tennert.supabase", name = "gotrue-kt", version.ref = "supabase" }
 ktor-client-android = { group = "io.ktor", name = "ktor-client-android", version.ref = "ktor" }
-ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktor" } # Dodano brakującą bibliotekę
+ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktor" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 
 # TESTING
@@ -63,8 +64,6 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
-
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
